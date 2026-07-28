@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Daily Ledger — Task Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<main class="ledger">
+
+  <header class="ledger__header">
+    <h1 class="ledger__title">The Daily Ledger</h1>
+    <p class="ledger__date" id="todayDate"></p>
+  </header>
+
+  <form id="taskForm" class="entry-row" autocomplete="off">
+    <span class="entry-row__index" aria-hidden="true">&#9998;</span>
+    <input
+      type="text"
+      id="taskInput"
+      class="entry-row__input"
+      placeholder="Write today's task..."
+      maxlength="120"
+      aria-label="New task description"
+    />
+    <button type="submit" class="entry-row__submit">File it</button>
+  </form>
+  <p id="errorMsg" class="error-msg" role="alert"></p>
+
+  <div class="filter-row" role="group" aria-label="Filter tasks">
+    <button type="button" class="filter-btn is-active" data-filter="all">all</button>
+    <button type="button" class="filter-btn" data-filter="open">open</button>
+    <button type="button" class="filter-btn" data-filter="done">closed</button>
+  </div>
+
+  <ul id="taskList" class="task-list"></ul>
+
+  <p id="emptyState" class="empty-state">The ledger is empty. Add your first entry above.</p>
+
+  <footer class="ledger__footer">
+    <span id="taskCount">0 entries</span>
+    <button type="button" id="clearDoneBtn" class="clear-btn">clear closed</button>
+  </footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
